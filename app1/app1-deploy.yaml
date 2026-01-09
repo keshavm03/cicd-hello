@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app1-deployment
+  namespace: static-page-2
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: app1
+  template:
+    metadata:
+      labels:
+        app: app1
+    spec:
+      containers:
+        - name: app1-container
+          image: asia-south1-docker.pkg.dev/magicpin-devops/gcp-repo-test/app1:v2
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
